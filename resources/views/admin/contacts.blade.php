@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Adminka   Contacts</title>
+</head>
+<body>
+    <h1>Contact Submissions</h1>
+    <a href="{{ route('admin.dashboard') }}">Back to Dashboard</a>
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th>Message</th>
+            <th>Submitted At</th>
+        </tr>
+        @foreach($contacts as $contact)
+            <tr>
+                <td>{{ $contact->id }}</td>
+                <td>{{ $contact->name }}</td>
+                <td>{{ $contact->email }}</td>
+                <td>{{ $contact->subject }}</td>
+                <td>{{ $contact->message }}</td>
+                <td>{{ $contact->created_at }}</td>
+            </tr>
+        @endforeach
+    </table>
+</body>
+</html>
