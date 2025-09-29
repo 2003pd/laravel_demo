@@ -27,7 +27,7 @@
     <a href="/">Back toooooo Home</a>
 </div>
 
-<!-- <script>
+<script>
   // Add small interactive tilt effect based on mouse position
   const container = document.querySelector('.container');
   document.addEventListener('mousemove', e => {
@@ -35,7 +35,7 @@
     const y = (window.innerHeight / 2 - e.pageY) / 25;
     container.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
   });
-</script> -->
+</script>
 
 </body>
 </html>

@@ -10,6 +10,8 @@ use App\Http\Controllers\AdminAuthController;
 use App\Models\Contact;
 use App\Http\Controllers\BlogVideoController;
 use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ReviewController;
 
 
 
@@ -36,20 +38,23 @@ Route::get('/team', function () {
 
 // authentication related route
 
+Route::get('register', [AuthController::class, 'showRegister'])->name('register.form');
+Route::post('register', [AuthController::class, 'register'])->name('register');
 
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register.form');
-Route::post('/register', [AuthController::class, 'register'])->name('register');
+Route::get('login', [AuthController::class, 'showLogin'])->name('login.form');
+Route::post('login', [AuthController::class, 'login'])->name('login');
 
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login.form');
-Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::middleware('auth')->group(function () {
+   Route::get('/dashboard', function () {
+    return view('dashboard');
+})->name('dashboard');
 
-Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard')->middleware('auth');
+    Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-Route::get('/user/{id}/edit', [AuthController::class, 'edit'])->name('user.edit');
-Route::post('/user/{id}/update', [AuthController::class, 'update'])->name('user.update');
-Route::delete('/user/{id}', [AuthController::class, 'destroy'])->name('user.destroy');
+    Route::get('user/{id}/edit', [AuthController::class, 'edit'])->name('user.edit');
+    Route::put('user/{id}', [AuthController::class, 'update'])->name('user.update');
+    Route::delete('user/{id}', [AuthController::class, 'destroy'])->name('user.destroy');
+});
 
 
 // post related routes
@@ -112,3 +117,32 @@ Route::delete('/portfolio/{portfolio}', [PortfolioController::class, 'destroy'])
 Route::get('/teammember/{any}', function ($any) {
     return view('teammember.'.$any);
 })->where('any', '.*'); 
+use App\Models\Product;
+
+// Route::get('/products/{id}', function ($id) {
+//     $product = Product::findOrFail($id);
+//     return view('products.show', compact('product'));
+// });
+
+
+
+// product routes
+
+
+Route::get('/products/{product}', [ProductController::class, 'show'])
+    ->name('products.show');
+
+Route::post('/products/{product}/reviews', [ReviewController::class, 'store'])
+    ->name('reviews.store')
+    ->middleware('auth');
+
+
+
+
+
+
+
+
+
+
+    

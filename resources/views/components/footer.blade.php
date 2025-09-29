@@ -4,7 +4,7 @@
         <div class="row text-md-left">
             <!-- About Section -->
             <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
-                <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Company Name</h5>
+                <h5 class="text-uppercase mb-4 font-weight-bold text-warning">The Genius Gen</h5>
                 <p>
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet facilisis urna.
                 </p>
@@ -15,8 +15,8 @@
                 <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Products</h5>
                 <p><a href="#" class="text-white text-decoration-none">Product 1</a></p>
                 <p><a href="#" class="text-white text-decoration-none">Product 2</a></p>
-                <p><a href="#" class="text-white text-decoration-none">Product 3</a></p>
-                <p><a href="#" class="text-white text-decoration-none">Product 4</a></p>
+                <p><a href="/products/3" class="text-white text-decoration-none">Product 3</a></p>
+                <p><a href="/products/4" class="text-white text-decoration-none">Product 4</a></p>
             </div>
 
             <!-- Useful Links Section -->
@@ -25,7 +25,7 @@
                 <p><a href="#" class="text-white text-decoration-none">Your Account</a></p>
                 <p><a href="#" class="text-white text-decoration-none">Become an Affiliate</a></p>
                 <p><a href="#" class="text-white text-decoration-none">Shipping Rates</a></p>
-                <p><a href="#" class="text-white text-decoration-none">Help</a></p>
+                <p><a href="/contact/contact" class="text-white text-decoration-none">Help</a></p>
             </div>
 
             <!-- Contact Section -->

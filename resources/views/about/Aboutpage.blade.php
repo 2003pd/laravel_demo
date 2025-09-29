@@ -28,6 +28,7 @@
 
               <li class="nav-item"><a class="nav-link" href="/portfolio">portfolio</a></li>
                 <li class="nav-item"><a class="nav-link" href="/files/upload">Post</a></li>
+                  <li class="nav-item"><a class="nav-link" href="/products/3">Review</a></li>
           </ul>
         </div>
       </div>
